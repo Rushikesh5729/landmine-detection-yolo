@@ -117,7 +117,11 @@ yolo detect train data=data.yaml model=yolo11s.pt epochs=40 imgsz=640
 
 ## Dataset
 
-> Fill in: where the images came from, how many images and labels there are, how they were annotated (for example Label Studio, Roboflow, LabelImg), the train/validation split, and what the `Landmine` class actually contains (real surface objects, inert replicas, simulated objects). State any license or usage restrictions on the data.
+The model was trained on 440 images taken from a public dataset on [Roboflow](https://roboflow.com/) (dataset name and link: add here, along with its license). The images are annotated with bounding boxes for a single class, `Landmine`, in YOLO format, and were divided into training and validation sets. The exact per-split image counts were not recorded.
+
+The full dataset is not included in this repository. To reproduce the training, download the same dataset from Roboflow in **YOLO format** and point `data.yaml` at it.
+
+Because the dataset is small and comes from one source, the model may not generalize to other terrain, lighting or camera types.
 
 ## Results
 
@@ -129,7 +133,16 @@ Metrics from training (full logs in `docs/results.csv` if included).
 |:---:|:---:|
 | ![PR curve](docs/BoxPR_curve.png) | ![Confusion matrix](docs/confusion_matrix.png) |
 
-> Fill in the final numbers from `results.csv`: precision, recall, mAP@0.5 and mAP@0.5:0.95. Recall matters most here, because a missed object is the costliest error.
+Final epoch (40) metrics on the validation set:
+
+| Metric | Value |
+|--------|-------|
+| Precision | 0.92 |
+| Recall | 0.93 |
+| mAP@0.5 | 0.983 |
+| mAP@0.5:0.95 | 0.760 |
+
+These are validation results on a small dataset from a single source. They show how the model performed on images similar to its training data, not how it would perform in a new location. Recall matters most for this task, because a missed object is the costliest error.
 
 ## Limitations
 
