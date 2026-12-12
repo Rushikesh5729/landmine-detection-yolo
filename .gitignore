@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+.ipynb_checkpoints/
+
+# Large data and archives (keep out of Git)
+data/
+dataset/
+images/
+labels/
+*.zip
+
+# Training runs (keep selected result images in docs/ instead)
+runs/
+
+# Outputs
+demo1.avi
+capture.png
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
