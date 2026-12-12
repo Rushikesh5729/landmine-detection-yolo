@@ -100,9 +100,15 @@ yolo detect train data=data.yaml model=yolo11s.pt epochs=40 imgsz=640
 
 ## Results
 
-Training outputs (curves and confusion matrices) are in `docs/`.
+Metrics from training (full logs in `docs/results.csv` if included).
 
-> Fill in from `docs/results.csv`: precision, recall, mAP@0.5 and mAP@0.5:0.95 on the validation set. Recall matters most here, because a missed object is the costliest error.
+![Training results](docs/results.png)
+
+| Precision-Recall curve | Confusion matrix |
+|:---:|:---:|
+| ![PR curve](docs/BoxPR_curve.png) | ![Confusion matrix](docs/confusion_matrix.png) |
+
+> Fill in the final numbers from `results.csv`: precision, recall, mAP@0.5 and mAP@0.5:0.95. Recall matters most here, because a missed object is the costliest error.
 
 ## Limitations
 
@@ -116,6 +122,10 @@ Training outputs (curves and confusion matrices) are in `docs/`.
 - Larger and more varied dataset
 - Evaluation on completely unseen locations
 - Integration with a Raspberry Pi camera, drone or ground robot (research use only)
+
+## Acknowledgements
+
+- [Ultralytics YOLO11](https://github.com/ultralytics/ultralytics) (AGPL-3.0), fine-tuned from `yolo11s.pt` on a custom landmine dataset.
 
 ## License
 
